@@ -790,6 +790,16 @@ void QgsLayerTreeView::setHideValidLayers( bool hideValid )
   mProxyModel->setHideValidLayers( mHideValidLayers );
 }
 
+
+void QgsLayerTreeView::setHideTemporaryLayers( bool hideTemporary )
+{
+  if ( !mProxyModel )
+    return;
+
+  mHideTemporaryLayers = hideTemporary;
+  mProxyModel->setHideTemporaryLayers( hideTemporary );
+}
+
 bool QgsLayerTreeView::showPrivateLayers() const
 {
   return mShowPrivateLayers;
@@ -1014,6 +1024,8 @@ bool QgsLayerTreeProxyModel::nodeShown( QgsLayerTreeNode *node ) const
       }
       if ( mHideValidLayers && layer->isValid() )
         return false;
+      if ( mHideTemporaryLayers && !layer->isTemporary() )
+        return false;
 
       return true;
     }
@@ -1049,5 +1061,14 @@ void QgsLayerTreeProxyModel::setHideValidLayers( bool hideValid )
     return;
 
   mHideValidLayers = hideValid;
+  invalidateFilter();
+}
+
+void QgsLayerTreeProxyModel::setHideTemporaryLayers( bool hideTemporary )
+{
+  if ( hideTemporary == mHideTemporaryLayers )
+    return;
+
+  mHideTemporaryLayers = hideTemporary;
   invalidateFilter();
 }

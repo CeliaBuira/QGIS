@@ -5022,10 +5022,23 @@ void QgisApp::initLayerTreeView()
   connect( mFilterLegendToggleShowPrivateLayersAction, &QAction::toggled, this, [this]( bool showPrivateLayers ) { layerTreeView()->setShowPrivateLayers( showPrivateLayers ); } );
   filterLegendMenu->addAction( mFilterLegendToggleShowPrivateLayersAction );
 
+  filterLegendMenu->addSeparator();
+
+  QActionGroup *showOnlyGroup = new QActionGroup( filterLegendMenu );
+  showOnlyGroup->setExclusionPolicy( QActionGroup::ExclusionPolicy::ExclusiveOptional );
+
+
   mFilterLegendToggleHideValidLayersAction = new QAction( tr( "Show Broken Layers Only" ), this );
   mFilterLegendToggleHideValidLayersAction->setCheckable( true );
+  showOnlyGroup->addAction( mFilterLegendToggleHideValidLayersAction );
   connect( mFilterLegendToggleHideValidLayersAction, &QAction::toggled, this, [this]( bool hideValidLayers ) { layerTreeView()->setHideValidLayers( hideValidLayers ); } );
   filterLegendMenu->addAction( mFilterLegendToggleHideValidLayersAction );
+
+  mFilterLegendToggleTemporaryLayerAction = new QAction( tr( "Show Temporary Layers Only" ), this );
+  mFilterLegendToggleTemporaryLayerAction->setCheckable( true );
+  showOnlyGroup->addAction( mFilterLegendToggleTemporaryLayerAction );
+  connect( mFilterLegendToggleTemporaryLayerAction, &QAction::toggled, this, [this]( bool hideValidLayers ) { layerTreeView()->setHideTemporaryLayers( hideValidLayers ); } );
+  filterLegendMenu->addAction( mFilterLegendToggleTemporaryLayerAction );
 
   mLegendExpressionFilterButton = new QgsLegendFilterButton( this );
   mLegendExpressionFilterButton->setToolTip( tr( "Filter legend by expression" ) );

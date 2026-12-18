@@ -94,6 +94,13 @@ class GUI_EXPORT QgsLayerTreeProxyModel : public QSortFilterProxyModel
      */
     void setHideValidLayers( bool hideValid );
 
+
+    /**
+     *
+     */
+    SIP_SKIP void setHideTemporaryLayers( bool hideTemporary );
+
+
   protected:
     bool filterAcceptsRow( int sourceRow, const QModelIndex &sourceParent ) const override;
 
@@ -109,6 +116,7 @@ class GUI_EXPORT QgsLayerTreeProxyModel : public QSortFilterProxyModel
     QString mFilterText;
     bool mShowPrivateLayers = false;
     bool mHideValidLayers = false;
+    bool mHideTemporaryLayers = false;
 };
 
 
@@ -573,6 +581,12 @@ class GUI_EXPORT QgsLayerTreeView : public QgsLayerTreeViewBase
      */
     void setHideValidLayers( bool hideValid );
 
+    /**
+     * TODO
+     */
+    // void setHideTemporaryLayers( bool hideTemporary );
+    void setHideTemporaryLayers( bool hideTemporary );
+
   signals:
     //! Emitted when a current layer is changed
     void currentLayerChanged( QgsMapLayer *layer );
@@ -641,6 +655,7 @@ class GUI_EXPORT QgsLayerTreeView : public QgsLayerTreeViewBase
 
     bool mShowPrivateLayers = false;
     bool mHideValidLayers = false;
+    bool mHideTemporaryLayers = false;
 
     // For model  debugging
     // void checkModel( );

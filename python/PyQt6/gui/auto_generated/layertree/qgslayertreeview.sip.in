@@ -72,6 +72,9 @@ shown).
 .. versionadded:: 3.38
 %End
 
+
+
+
   protected:
     virtual bool filterAcceptsRow( int sourceRow, const QModelIndex &sourceParent ) const;
 
@@ -613,6 +616,8 @@ shown).
 
 .. versionadded:: 3.38
 %End
+
+    void setHideTemporaryLayers( bool hideTemporary );
 
   signals:
     void currentLayerChanged( QgsMapLayer *layer );
